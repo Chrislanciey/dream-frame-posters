@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DREAM FRAME POSTERS — Curated Art for Inspired Spaces</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Playfair Display (Refined Editorial Serif) & Plus Jakarta Sans (Modern Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            ivory: '#FCFBF7',
+            cream: '#F6F2EA',
+            ink: '#1A1822',
+            muted: '#615C6C',
+            cobalt: '#1D4ED8',
+            emerald: '#047857',
+            coral: '#E15A47',
+            plum: '#6D28D9',
+            marigold: '#D97706',
+            magenta: '#BE185D',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* ==========================================
+       VIBRANT GALLERY-BRIGHT BASE & UTILITIES
+       ========================================== */
+    body {
+      background-color: #FCFBF7;
+      color: #1A1822;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* ==========================================
+       REALISTIC 3D GALLERY FRAME FINISHES
+       ========================================== */
+    .gallery-frame {
+      position: relative;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .frame-gold {
+      background: linear-gradient(135deg, #F6DC92 0%, #C89B3C 40%, #99701F 75%, #E8C56E 100%);
+      box-shadow:
+        0 24px 48px -16px rgba(26, 24, 34, 0.28),
+        0 8px 18px -8px rgba(153, 112, 31, 0.35),
+        inset 0 1px 2px rgba(255, 251, 235, 0.85),
+        inset 0 -1px 2px rgba(92, 66, 16, 0.7);
+    }
+
+    .frame-walnut {
+      background:
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.04) 0px, rgba(0,0,0,0.07) 2px, transparent 5px),
+        linear-gradient(145deg, #7C5135 0%, #52331F 50%, #362012 100%);
+      box-shadow:
+        0 24px 48px -16px rgba(26, 24, 34, 0.3),
+        0 8px 18px -8px rgba(54, 32, 18, 0.35),
+        inset 0 1px 1px rgba(255, 224, 198, 0.3),
+        inset 0 -1px 2px rgba(0, 0, 0, 0.65);
+    }
+
+    .frame-black {
+      background: linear-gradient(145deg, #2D2B36 0%, #16151C 50%, #09090D 100%);
+      box-shadow:
+        0 24px 48px -16px rgba(26, 24, 34, 0.35),
+        0 8px 18px -8px rgba(0, 0, 0, 0.3),
+        inset 0 1px 1px rgba(255, 255, 255, 0.16),
+        inset 0 -1px 2px rgba(0, 0, 0, 0.85);
+    }
+
+    .frame-oak {
+      background:
+        repeating-linear-gradient(90deg, rgba(160,130,90,0.08) 0px, rgba(120,95,60,0.05) 3px, transparent 6px),
+        linear-gradient(145deg, #E7D6BE 0%, #CBB08D 55%, #B0926D 100%);
+      box-shadow:
+        0 22px 44px -16px rgba(26, 24, 34, 0.24),
+        0 8px 16px -8px rgba(120, 95, 60, 0.28),
+        inset 0 1px 2px rgba(255, 252, 245, 0.8),
+        inset 0 -1px 2px rgba(120, 95, 60, 0.45);
+    }
+
+    .frame-emerald {
+      background: linear-gradient(145deg, #10B981 0%, #047857 48%, #064E3B 100%);
+      box-shadow:
+        0 24px 48px -16px rgba(4, 120, 87, 0.35),
+        0 8px 18px -8px rgba(6, 78, 59, 0.35),
+        inset 0 1px 2px rgba(209, 250, 229, 0.55),
+        inset 0 -1px 2px rgba(4, 47, 36, 0.75);
+    }
+
+    /* Mat Board Options */
+    .mat-white {
+      background-color: #FFFFFF;
+      box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.14);
+    }
+    .mat-cream {
+      background-color: #F6F0E4;
+      box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.16);
+    }
+    .mat-none {
+      background-color: transparent;
+      padding: 0 !important;
+      box-shadow: none;
+    }
+
+    /* Diagonal Glass Sheen Overlay */
+    .glass-sheen {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(125deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.06) 28%, transparent 48%, transparent 100%);
+      z-index: 10;
+    }
+
+    /* Hover Animations */
+    .poster-card:hover .gallery-frame {
+      transform: translateY(-7px) scale(1.015);
+    }
+    .poster-card:hover .quick-view-overlay {
+      opacity: 1;
+    }
+
+    /* Drawer & Modal Animations */
+    #bagDrawerPanel {
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #bagDrawer.open #bagDrawerPanel {
+      transform: translateX(0);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="bg-ivory text-ink antialiased selection:bg-plum selection:text-white">
+
+  <!-- ==========================================
+       1. STICKY LUXURY NAVIGATION BAR
+       ========================================== -->
+  <header class="sticky top-0 z-40 w-full bg-white/90 backdrop-blur-xl border-b border-ink/10 shadow-sm">
+    <!-- Jewel-Tone Top Accent Ribbon -->
+    <div class="h-1 w-full bg-gradient-to-r from-cobalt via-emerald via-marigold via-coral to-magenta"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <!-- Brand Logo -->
+      <a href="#" class="flex items-center gap-3 group shrink-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cobalt via-plum to-magenta p-[2px] shadow-md group-hover:scale-105 transition-transform">
+          <div class="w-full h-full bg-white rounded-[10px] flex items-center justify-center">
+            <svg class="w-5 h-5 text-plum" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" rx="2" />
+              <rect x="7" y="7" width="10" height="10" rx="1" stroke="#047857" />
+              <circle cx="12" cy="12" r="2" fill="#D97706" stroke="none" />
+            </svg>
+          </div>
+        </div>
+        <div class="flex flex-col leading-none">
+          <span class="font-serif text-lg sm:text-xl font-bold tracking-wide text-ink">
+            DREAM FRAME
+          </span>
+          <span class="text-[10px] font-bold tracking-[0.28em] uppercase bg-gradient-to-r from-cobalt via-emerald to-magenta bg-clip-text text-transparent mt-0.5">
+            POSTERS
+          </span>
+        </div>
+      </a>
+
+      <!-- English Navigation Links -->
+      <nav class="hidden md:flex items-center gap-8 text-xs font-semibold tracking-wider uppercase text-muted">
+        <a href="#collection" class="hover:text-cobalt transition-colors">Collection</a>
+        <a href="#frames" class="hover:text-emerald transition-colors">Frames</a>
+        <a href="#upload" id="navUploadLink" class="hover:text-coral transition-colors cursor-pointer">Upload</a>
+        <a href="#about" class="hover:text-plum transition-colors">About</a>
+      </nav>
+
+      <!-- Right Utility Actions -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Currency Toggle (INR / USD) -->
+        <div class="flex items-center bg-cream rounded-full p-1 border border-ink/10" role="group" aria-label="Currency selector">
+          <button id="currencyINR" type="button" class="px-3 py-1 rounded-full text-[11px] font-bold bg-ink text-white transition-all">
+            INR
+          </button>
+          <button id="currencyUSD" type="button" class="px-3 py-1 rounded-full text-[11px] font-bold text-muted hover:text-ink transition-all">
+            USD
+          </button>
+        </div>
+
+        <!-- Upload Poster Button -->
+        <button
+          id="openUploadBtn"
+          type="button"
+          class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-coral to-magenta text-white text-xs font-semibold shadow-md hover:opacity-95 transition-opacity"
+        >
+          <span>+</span>
+          <span>Upload</span>
+        </button>
+
+        <!-- Collector's Bag Button -->
+        <button
+          id="openBagBtn"
+          type="button"
+          aria-label="Open Collector's Bag"
+          class="relative inline-flex items-center gap-2 px-4 py-2 rounded-full border-2 border-ink/15 bg-white hover:border-cobalt text-ink text-xs font-semibold transition-colors"
+        >
+          <svg class="w-4 h-4 text-cobalt" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          <span class="hidden sm:inline">Collector's Bag</span>
+          <span id="bagCountBadge" class="w-5 h-5 rounded-full bg-cobalt text-white text-[10px] font-bold flex items-center justify-center">
+            0
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==========================================
+         2. VIBRANT FULL-BLEED HERO SECTION
+         ========================================== -->
+    <section class="relative overflow-hidden bg-gradient-to-br from-[#FFF8EE] via-[#F4F8FF] to-[#FDF2F8] border-b border-ink/10">
+      <!-- Colorful Ambient Color Blobs -->
+      <div class="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-cobalt/15 blur-3xl"></div>
+      <div class="pointer-events-none absolute top-10 right-0 w-[440px] h-[440px] rounded-full bg-coral/15 blur-3xl"></div>
+      <div class="pointer-events-none absolute -bottom-24 left-1/3 w-96 h-96 rounded-full bg-emerald/15 blur-3xl"></div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- Left Copy -->
+        <div class="lg:col-span-6 animate-fade-up">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-ink/10 shadow-sm text-xs font-semibold text-plum mb-6">
+            <span class="w-2 h-2 rounded-full bg-coral"></span>
+            Museum-Quality Framed Wall Art
+          </div>
+
+          <h1 class="font-serif text-5xl sm:text-6xl xl:text-7xl font-bold leading-[1.05] text-ink">
+            Curated Art for <span class="italic bg-gradient-to-r from-cobalt via-plum to-coral bg-clip-text text-transparent">Inspired Spaces</span>
+          </h1>
+
+          <p class="mt-6 text-base sm:text-lg text-muted leading-relaxed max-w-xl">
+            Bring home bold color, timeless elegance, and museum-grade archival prints. Each poster is crafted on heavy matte cotton paper and finished in your choice of handcrafted frame.
+          </p>
+
+          <div class="mt-9 flex flex-wrap items-center gap-4">
+            <a
+              href="#collection"
+              class="px-8 py-4 rounded-full bg-gradient-to-r from-cobalt to-plum text-white text-sm font-semibold shadow-lg shadow-cobalt/25 hover:scale-[1.02] transition-transform"
+            >
+              Explore Collection
+            </a>
+            <button
+              id="heroUploadBtn"
+              type="button"
+              class="px-8 py-4 rounded-full bg-white border-2 border-emerald text-emerald text-sm font-semibold hover:bg-emerald hover:text-white transition-colors shadow-sm"
+            >
+              Upload Your Poster
+            </button>
+          </div>
+
+          <!-- Quick Quality Highlights -->
+          <div class="mt-10 pt-8 border-t border-ink/10 grid grid-cols-3 gap-4 max-w-md">
+            <div>
+              <p class="font-serif text-2xl sm:text-3xl font-bold text-cobalt">310g</p>
+              <p class="text-xs font-medium text-muted mt-0.5">Cotton Rag Paper</p>
+            </div>
+            <div>
+              <p class="font-serif text-2xl sm:text-3xl font-bold text-emerald">5</p>
+              <p class="text-xs font-medium text-muted mt-0.5">Frame Finishes</p>
+            </div>
+            <div>
+              <p class="font-serif text-2xl sm:text-3xl font-bold text-coral">100%</p>
+              <p class="text-xs font-medium text-muted mt-0.5">Ready to Hang</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Colorful Framed Art Trio -->
+        <div class="lg:col-span-6 flex items-center justify-center relative min-h-[380px] sm:min-h-[440px]">
+          <!-- Left Tilted Emerald Card -->
+          <div class="hidden sm:block absolute left-0 lg:-left-2 top-12 w-44 -rotate-6 z-10 hover:rotate-0 transition-transform duration-500">
+            <div class="gallery-frame frame-emerald p-2.5 rounded-sm">
+              <div class="mat-white p-2.5">
+                <div class="aspect-[3/4] bg-gradient-to-br from-marigold via-coral to-magenta relative overflow-hidden p-3 flex flex-col justify-between text-white">
+                  <div class="glass-sheen"></div>
+                  <span class="text-[8px] font-bold uppercase tracking-widest">Sunlit</span>
+                  <div class="w-16 h-16 rounded-full bg-yellow-200/90 mx-auto shadow-lg"></div>
+                  <span class="font-serif italic text-sm text-center">Coast</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Tilted Cobalt Card -->
+          <div class="hidden sm:block absolute right-0 lg:-right-2 bottom-8 w-44 rotate-6 z-10 hover:rotate-0 transition-transform duration-500">
+            <div class="gallery-frame frame-gold p-2.5 rounded-sm">
+              <div class="mat-white p-2.5">
+                <div class="aspect-[3/4] bg-gradient-to-b from-cobalt via-plum to-indigo-950 relative overflow-hidden p-3 flex flex-col justify-between text-white">
+                  <div class="glass-sheen"></div>
+                  <span class="text-[8px] font-bold uppercase tracking-widest">Abstract</span>
+                  <svg viewBox="0 0 100 100" class="w-20 h-20 mx-auto">
+                    <circle cx="50" cy="40" r="24" fill="#FBBF24" />
+                    <path d="M10 90 Q50 30 90 90 Z" fill="#10B981" />
+                  </svg>
+                  <span class="font-serif italic text-sm text-center">Horizon</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Center Hero Spotlight Frame -->
+          <div id="heroSpotlight" class="relative z-20 w-64 sm:w-72 cursor-pointer hover:scale-[1.03] transition-transform duration-500">
+            <div class="gallery-frame frame-gold p-3.5 rounded-sm">
+              <div class="mat-white p-4">
+                <div class="aspect-[3/4] bg-gradient-to-br from-[#0F766E] via-[#047857] to-[#064E3B] relative overflow-hidden p-5 flex flex-col justify-between text-white">
+                  <div class="glass-sheen"></div>
+                  <div class="flex justify-between text-[8px] font-bold uppercase tracking-[0.2em] text-amber-200">
+                    <span>Featured Print</span>
+                    <span>2026</span>
+                  </div>
+                  <svg viewBox="0 0 160 180" class="w-36 h-40 mx-auto my-auto">
+                    <circle cx="80" cy="65" r="42" fill="#F59E0B" />
+                    <path d="M80 170 Q76 110 80 35" stroke="#ECFDF5" stroke-width="2.5" fill="none" />
+                    <path d="M80 135 Q35 120 42 82 Q70 92 80 135" fill="#F472B6" />
+                    <path d="M80 112 Q125 96 118 58 Q90 70 80 112" fill="#60A5FA" />
+                    <path d="M80 86 Q50 66 58 38 Q78 52 80 86" fill="#FDE68A" />
+                  </svg>
+                  <div class="text-center border-t border-white/25 pt-2.5">
+                    <p class="font-serif text-xl font-semibold tracking-wide">Emerald Bloom</p>
+                    <p class="text-[9px] uppercase tracking-[0.25em] text-amber-200 mt-0.5">Click to Customize</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         3. CATEGORY FILTER PILLS & 4. GALLERY GRID
+         ========================================== -->
+    <section id="collection" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-[0.25em] text-cobalt mb-2">Vibrant Gallery Collection</p>
+          <h2 class="font-serif text-4xl sm:text-5xl font-bold text-ink">Browse Framed Editions</h2>
+        </div>
+        <p class="text-sm text-muted max-w-md">
+          Click any artwork to open the interactive Frame Customizer. Switch frames, mat boards, and print sizes with live pricing.
+        </p>
+      </div>
+
+      <!-- Interactive English Category Filter Pills -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 mb-12 border-b border-ink/10">
+        <div id="filterPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" role="tablist">
+          <!-- Injected by JS -->
+        </div>
+        <span class="text-xs font-semibold text-muted shrink-0">
+          Showing <strong id="posterCount" class="text-cobalt">9</strong> artworks
+        </span>
+      </div>
+
+      <!-- 3-Column Responsive Gallery Grid -->
+      <div id="posterGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-9 gap-y-14">
+        <!-- 9 Vivid Bespoke HTML/CSS/SVG Framed Posters injected here -->
+      </div>
+    </section>
+
+    <!-- ==========================================
+         FRAMES SHOWCASE SECTION
+         ========================================== -->
+    <section id="frames" class="bg-cream border-y border-ink/10 py-16 sm:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <p class="text-xs font-bold uppercase tracking-[0.25em] text-emerald mb-2">Handcrafted Finishes</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ink">Five Signature Frame Styles</h2>
+          <p class="text-sm text-muted mt-3">Every frame includes crystal-clear protective glazing and ready-to-hang wall hardware.</p>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6">
+          <div class="bg-white p-4 rounded-2xl border border-ink/10 text-center shadow-sm">
+            <div class="w-full h-24 rounded-lg frame-gold p-2.5 flex items-center justify-center mb-3">
+              <div class="w-full h-full bg-ivory rounded-sm"></div>
+            </div>
+            <h3 class="font-serif text-lg font-bold text-ink">Classic Gold</h3>
+            <p class="text-xs text-muted mt-0.5">Warm brushed sheen</p>
+          </div>
+          <div class="bg-white p-4 rounded-2xl border border-ink/10 text-center shadow-sm">
+            <div class="w-full h-24 rounded-lg frame-walnut p-2.5 flex items-center justify-center mb-3">
+              <div class="w-full h-full bg-ivory rounded-sm"></div>
+            </div>
+            <h3 class="font-serif text-lg font-bold text-ink">Rich Walnut</h3>
+            <p class="text-xs text-muted mt-0.5">Deep natural grain</p>
+          </div>
+          <div class="bg-white p-4 rounded-2xl border border-ink/10 text-center shadow-sm">
+            <div class="w-full h-24 rounded-lg frame-black p-2.5 flex items-center justify-center mb-3">
+              <div class="w-full h-full bg-ivory rounded-sm"></div>
+            </div>
+            <h3 class="font-serif text-lg font-bold text-ink">Matte Black</h3>
+            <p class="text-xs text-muted mt-0.5">Crisp gallery contrast</p>
+          </div>
+          <div class="bg-white p-4 rounded-2xl border border-ink/10 text-center shadow-sm">
+            <div class="w-full h-24 rounded-lg frame-oak p-2.5 flex items-center justify-center mb-3">
+              <div class="w-full h-full bg-ivory rounded-sm"></div>
+            </div>
+            <h3 class="font-serif text-lg font-bold text-ink">White Oak</h3>
+            <p class="text-xs text-muted mt-0.5">Soft modern warmth</p>
+          </div>
+          <div class="bg-white p-4 rounded-2xl border border-ink/10 text-center shadow-sm col-span-2 sm:col-span-1">
+            <div class="w-full h-24 rounded-lg frame-emerald p-2.5 flex items-center justify-center mb-3">
+              <div class="w-full h-full bg-ivory rounded-sm"></div>
+            </div>
+            <h3 class="font-serif text-lg font-bold text-ink">Emerald Lacquer</h3>
+            <p class="text-xs text-muted mt-0.5">Bold jewel statement</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         ABOUT SECTION
+         ========================================== -->
+    <section id="about" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="p-8 rounded-3xl bg-gradient-to-br from-blue-50 to-white border border-cobalt/15">
+          <span class="inline-flex w-10 h-10 rounded-full bg-cobalt text-white font-bold items-center justify-center mb-5">01</span>
+          <h3 class="font-serif text-2xl font-bold text-ink mb-2">Vibrant Archival Inks</h3>
+          <p class="text-sm text-muted leading-relaxed">
+            Printed with fade-resistant pigment inks so cobalt blues, lush emeralds, and sunlit corals stay luminous for decades.
+          </p>
+        </div>
+        <div class="p-8 rounded-3xl bg-gradient-to-br from-emerald-50 to-white border border-emerald/15">
+          <span class="inline-flex w-10 h-10 rounded-full bg-emerald text-white font-bold items-center justify-center mb-5">02</span>
+          <h3 class="font-serif text-2xl font-bold text-ink mb-2">Ready-to-Hang Craft</h3>
+          <p class="text-sm text-muted leading-relaxed">
+            Each poster is carefully mounted with your chosen mat board, sealed behind protective glazing, and fitted with hanging wire.
+          </p>
+        </div>
+        <div class="p-8 rounded-3xl bg-gradient-to-br from-rose-50 to-white border border-coral/15">
+          <span class="inline-flex w-10 h-10 rounded-full bg-coral text-white font-bold items-center justify-center mb-5">03</span>
+          <h3 class="font-serif text-2xl font-bold text-ink mb-2">Custom Upload Studio</h3>
+          <p class="text-sm text-muted leading-relaxed">
+            Have a favorite photograph or original artwork? Upload it right here to preview it inside our luxury frames instantly.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==========================================
+       FOOTER
+       ========================================== -->
+  <footer class="bg-ink text-white pt-14 pb-10">
+    <div class="h-1 w-full bg-gradient-to-r from-cobalt via-emerald via-marigold via-coral to-magenta -mt-14 mb-12"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="text-center md:text-left">
+        <p class="font-serif text-2xl font-bold tracking-wide">DREAM FRAME POSTERS</p>
+        <p class="text-xs text-white/60 mt-1">Curated Art for Inspired Spaces &middot; Worldwide Delivery</p>
+      </div>
+      <div class="flex flex-wrap justify-center gap-6 text-xs font-semibold uppercase tracking-wider text-white/75">
+        <a href="#collection" class="hover:text-amber-300 transition-colors">Collection</a>
+        <a href="#frames" class="hover:text-emerald-300 transition-colors">Frames</a>
+        <button id="footerUploadBtn" type="button" class="hover:text-rose-300 transition-colors uppercase">Upload</button>
+        <a href="#about" class="hover:text-blue-300 transition-colors">About</a>
+      </div>
+      <p class="text-xs text-white/50">&copy; 2026 Dream Frame Posters. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- ==========================================
+       5. INTERACTIVE FRAME CUSTOMIZER & LIGHTBOX MODAL
+       ========================================== -->
+  <div id="customizerModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-ink/75 backdrop-blur-md" role="dialog" aria-modal="true">
+    <div class="animate-fade-up relative w-full max-w-6xl bg-white rounded-3xl shadow-2xl overflow-hidden max-h-[94vh] flex flex-col lg:flex-row border border-ink/10">
+      <!-- Close Button -->
+      <button
+        id="closeCustomizerBtn"
+        type="button"
+        aria-label="Close Frame Customizer"
+        class="absolute top-4 right-4 z-30 w-10 h-10 rounded-full bg-white/95 border border-ink/15 shadow-md flex items-center justify-center text-ink hover:bg-coral hover:text-white hover:border-coral transition-colors"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <!-- Left: Live Framed Artwork Stage -->
+      <div class="w-full lg:w-[54%] bg-gradient-to-br from-[#F7F3EA] via-[#EEF3FA] to-[#FAF0F5] p-8 sm:p-12 flex items-center justify-center min-h-[380px] relative">
+        <span class="absolute top-4 left-5 text-[10px] font-bold uppercase tracking-[0.22em] text-muted bg-white/80 px-3 py-1 rounded-full">
+          Live Frame Preview
+        </span>
+        <div id="previewFrameOuter" class="gallery-frame frame-gold p-3.5 sm:p-4 w-full max-w-[310px] sm:max-w-[350px] rounded-sm">
+          <div id="previewMatBoard" class="mat-white p-5 sm:p-6 transition-all duration-300">
+            <div class="aspect-[3/4] w-full relative overflow-hidden">
+              <div class="glass-sheen"></div>
+              <div id="previewArtwork" class="w-full h-full"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Customizer Controls -->
+      <div class="w-full lg:w-[46%] p-6 sm:p-8 overflow-y-auto flex flex-col justify-between gap-6">
+        <div class="space-y-5">
+          <div>
+            <span id="modalCategory" class="inline-block text-[10px] font-bold uppercase tracking-[0.2em] px-3 py-1 rounded-full bg-cobalt/10 text-cobalt mb-2">
+              Category
+            </span>
+            <h2 id="modalTitle" class="font-serif text-3xl sm:text-4xl font-bold text-ink">Artwork Title</h2>
+            <p id="modalDescription" class="text-sm text-muted leading-relaxed mt-2">
+              Description of the artwork.
+            </p>
+          </div>
+
+          <!-- Frame Color Selector -->
+          <div>
+            <div class="flex justify-between text-xs font-semibold mb-2.5">
+              <span class="text-ink">Frame Finish</span>
+              <span id="selectedFrameName" class="text-cobalt">Classic Gold</span>
+            </div>
+            <div class="grid grid-cols-5 gap-2" id="frameOptions">
+              <button type="button" data-frame="gold" data-label="Classic Gold" data-price="1800" class="frame-btn p-2 rounded-xl border-2 border-cobalt bg-cream/60 text-center transition">
+                <span class="block w-6 h-6 rounded-full mx-auto mb-1 frame-gold"></span>
+                <span class="text-[10px] font-semibold">Gold</span>
+              </button>
+              <button type="button" data-frame="walnut" data-label="Rich Walnut" data-price="1600" class="frame-btn p-2 rounded-xl border-2 border-ink/10 hover:border-ink/30 text-center transition">
+                <span class="block w-6 h-6 rounded-full mx-auto mb-1 frame-walnut"></span>
+                <span class="text-[10px] font-semibold">Walnut</span>
+              </button>
+              <button type="button" data-frame="black" data-label="Matte Black" data-price="1400" class="frame-btn p-2 rounded-xl border-2 border-ink/10 hover:border-ink/30 text-center transition">
+                <span class="block w-6 h-6 rounded-full mx-auto mb-1 frame-black"></span>
+                <span class="text-[10px] font-semibold">Black</span>
+              </button>
+              <button type="button" data-frame="oak" data-label="White Oak" data-price="1500" class="frame-btn p-2 rounded-xl border-2 border-ink/10 hover:border-ink/30 text-center transition">
+                <span class="block w-6 h-6 rounded-full mx-auto mb-1 frame-oak"></span>
+                <span class="text-[10px] font-semibold">Oak</span>
+              </button>
+              <button type="button" data-frame="emerald" data-label="Emerald Lacquer" data-price="2000" class="frame-btn p-2 rounded-xl border-2 border-ink/10 hover:border-ink/30 text-center transition">
+                <span class="block w-6 h-6 rounded-full mx-auto mb-1 frame-emerald"></span>
+                <span class="text-[10px] font-semibold">Emerald</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Mat Board Option -->
+          <div>
+            <div class="flex justify-between text-xs font-semibold mb-2.5">
+              <span class="text-ink">Mat Board Option</span>
+              <span id="selectedMatName" class="text-emerald">Classic White</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2.5" id="matOptions">
+              <button type="button" data-mat="white" data-label="Classic White" data-price="400" class="mat-btn py-2.5 rounded-xl border-2 border-emerald bg-emerald/5 text-xs font-semibold transition">
+                Classic White
+              </button>
+              <button type="button" data-mat="cream" data-label="Warm Cream" data-price="400" class="mat-btn py-2.5 rounded-xl border-2 border-ink/10 hover:border-ink/30 text-xs font-semibold transition">
+                Warm Cream
+              </button>
+              <button type="button" data-mat="none" data-label="No Mat" data-price="0" class="mat-btn py-2.5 rounded-xl border-2 border-ink/10 hover:border-ink/30 text-xs font-semibold transition">
+                No Mat
+              </button>
+            </div>
+          </div>
+
+          <!-- Print Size Option -->
+          <div>
+            <div class="flex justify-between text-xs font-semibold mb-2.5">
+              <span class="text-ink">Print Size</span>
+              <span id="selectedSizeName" class="text-plum">A2 (42 × 59 cm)</span>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="sizeOptions">
+              <button type="button" data-size="A4" data-label="A4 (21 × 30 cm)" data-mult="0.7" class="size-btn py-2.5 rounded-xl border-2 border-ink/10 hover:border-ink/30 text-xs font-semibold transition">
+                A4
+              </button>
+              <button type="button" data-size="A3" data-label="A3 (30 × 42 cm)" data-mult="0.85" class="size-btn py-2.5 rounded-xl border-2 border-ink/10 hover:border-ink/30 text-xs font-semibold transition">
+                A3
+              </button>
+              <button type="button" data-size="A2" data-label="A2 (42 × 59 cm)" data-mult="1" class="size-btn py-2.5 rounded-xl border-2 border-plum bg-plum/5 text-xs font-semibold transition">
+                A2
+              </button>
+              <button type="button" data-size="Museum Large" data-label="Museum Large (60 × 90 cm)" data-mult="1.5" class="size-btn py-2.5 rounded-xl border-2 border-ink/10 hover:border-ink/30 text-xs font-semibold transition">
+                Museum Large
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Price & Add to Bag -->
+        <div class="pt-5 border-t border-ink/10 flex items-center justify-between gap-4">
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-muted">Total Price</p>
+            <p id="modalLivePrice" class="font-serif text-3xl font-bold text-ink">₹4,700</p>
+          </div>
+          <button
+            id="addToBagBtn"
+            type="button"
+            class="flex-1 py-4 px-6 rounded-full bg-gradient-to-r from-cobalt via-plum to-magenta text-white text-sm font-semibold shadow-lg hover:opacity-95 transition-opacity"
+          >
+            Add to Bag
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       6. SLIDE-OVER COLLECTOR'S BAG DRAWER
+       ========================================== -->
+  <div id="bagDrawer" class="fixed inset-0 z-50 hidden">
+    <div id="bagBackdrop" class="absolute inset-0 bg-ink/50 backdrop-blur-sm"></div>
+    <aside id="bagDrawerPanel" class="absolute top-0 right-0 h-full w-full max-w-md bg-white shadow-2xl transform translate-x-full flex flex-col">
+      <!-- Header -->
+      <div class="px-6 py-5 border-b border-ink/10 flex items-center justify-between bg-cream/60">
+        <div>
+          <h3 class="font-serif text-2xl font-bold text-ink">Collector's Bag</h3>
+          <p class="text-xs text-muted">Free protective packaging on every order</p>
+        </div>
+        <button id="closeBagBtn" type="button" aria-label="Close bag" class="p-2 rounded-full hover:bg-ink/10 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Added Items -->
+      <div id="bagItemsList" class="flex-1 overflow-y-auto p-6 space-y-4">
+        <p class="text-sm text-muted text-center py-12">Your Collector's Bag is empty.</p>
+      </div>
+
+      <!-- Subtotal & Checkout Inquiry -->
+      <div class="p-6 border-t border-ink/10 bg-cream/40 space-y-4">
+        <div class="flex items-baseline justify-between">
+          <span class="text-sm font-semibold text-muted">Subtotal</span>
+          <span id="bagSubtotal" class="font-serif text-2xl font-bold text-ink">₹0</span>
+        </div>
+
+        <form id="checkoutForm" class="space-y-3">
+          <input id="buyerName" type="text" required placeholder="Your Full Name" class="w-full px-4 py-2.5 rounded-xl border border-ink/15 text-sm focus:outline-none focus:border-cobalt" />
+          <input id="buyerEmail" type="email" required placeholder="Your Email Address" class="w-full px-4 py-2.5 rounded-xl border border-ink/15 text-sm focus:outline-none focus:border-cobalt" />
+          <button
+            type="submit"
